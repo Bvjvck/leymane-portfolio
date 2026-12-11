@@ -14,7 +14,7 @@ export const profile = {
   location: "Dakar, Sénégal & Abidjan, Côte d'Ivoire",
   available: true,
   email: "Souleymaneseck35@gmail.com",
-  photo: null, // ex. "/photo-leymane.jpg"
+  photo: "/Photo_Professionnel.png", // ex. "/photo-leymane.jpg"
   cvUrl: "/cv-souleymane-seck.pdf", // ex. "/cv-souleymane-seck.pdf" — le bouton s'affiche une fois renseigné
 };
 
@@ -108,7 +108,7 @@ export const projects = [
       "Gestion financière personnelle pensée pour l'Afrique de l'Ouest : comptes espèces, banque et mobile money, budgets avec alertes, épargne et rapports mensuels en FCFA. API, web, back-office et apps mobiles.",
     stack: ["React", "Node.js", "MongoDB", "React Native", "Android"],
     link: "https://xaalis-front.vercel.app/",
-    image: null,
+    image: "/projects/xaalis.png",
     tint: "bg-[#ECE8F6]",
   },
   {
@@ -119,7 +119,7 @@ export const projects = [
       "Met en relation voyageurs (GP) et expéditeurs entre la Mauritanie, l'Afrique et l'Europe : recherche de trajets, profils vérifiés, avis, contact WhatsApp et achats à l'étranger livrés par un GP.",
     stack: ["Next.js", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
     link: "https://mauri-gp.vercel.app",
-    image: null,
+    image: "/projects/maurigp.jpg",
     tint: "bg-[#E9EEF6]",
   },
   {
@@ -130,7 +130,7 @@ export const projects = [
       "Boutique en ligne de cosmétiques : catalogue, panier, authentification JWT et paiement mobile intégré avec Wave et Orange Money.",
     stack: ["React", "Vite", "Node.js", "Express", "MongoDB", "Tailwind"],
     link: "https://glamshop.vercel.app/",
-    image: null,
+    image: "/projects/glamshop.jpg",
     tint: "bg-[#F6ECEE]",
   },
   {
@@ -141,7 +141,7 @@ export const projects = [
       "Site vitrine d'un groupe multisectoriel avec back-office, gestion des rôles (RBAC) et upload d'images, plus l'identité de marque conçue en parallèle : logo et supports visuels.",
     stack: ["React", "Vite", "Tailwind", "Node.js", "Express", "MongoDB"],
     link: "https://nahfik.vercel.app/",
-    image: null,
+    image: "/projects/nahfik.jpg",
     tint: "bg-[#F4F0E6]",
   },
 ];
@@ -158,10 +158,10 @@ export const smallProjects = [
 
 // Tuiles de la mosaïque du hero (12 au total, la dernière est « Le vôtre ? »).
 export const heroTiles = [
-  { label: "Xaalis", image: null },
-  { label: "MauriGP", image: null },
-  { label: "NAHFIK GROUP", image: null },
-  { label: "GlamShop", image: null },
+  { label: "Xaalis", image: "/projects/xaalis.png" },
+  { label: "MauriGP", image: "/projects/maurigp.jpg" },
+  { label: "NAHFIK GROUP", image: "/projects/nahfik.jpg" },
+  { label: "GlamShop", image: "/projects/glamshop.jpg" },
   { label: "Assistant ESTM", image: null },
   { label: "Xaalis mobile", image: null },
   { label: "Cahier de Texte", image: null },

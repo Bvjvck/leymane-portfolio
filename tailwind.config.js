@@ -29,6 +29,18 @@ export default {
       maxWidth: {
         page: '1200px',
       },
+      keyframes: {
+        'marquee-x': { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        'marquee-up': { from: { transform: 'translateY(0)' }, to: { transform: 'translateY(-50%)' } },
+        'marquee-down': { from: { transform: 'translateY(-50%)' }, to: { transform: 'translateY(0)' } },
+        'typing': { '0%, 80%, 100%': { opacity: '0.25' }, '40%': { opacity: '1' } },
+      },
+      animation: {
+        'marquee-x': 'marquee-x 38s linear infinite',
+        'marquee-up': 'marquee-up 60s linear infinite',
+        'marquee-down': 'marquee-down 60s linear infinite',
+        'typing': 'typing 1.2s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

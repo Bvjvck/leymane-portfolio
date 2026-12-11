@@ -55,7 +55,8 @@ export default function Devis() {
   }
 
   return (
-    <section id="devis" className="py-20 container-page sm:py-24">
+    <section id="devis" data-sheet className="relative bg-paper">
+      <div className="py-20 container-page sm:py-24">
       <div className="flex flex-wrap items-start gap-12">
         <Reveal className="flex flex-col gap-3.5 flex-[1_1_300px]">
           <p className="eyebrow">// devis</p>
@@ -149,6 +150,7 @@ export default function Devis() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
+                  data-magnetic
                   className="sm:col-span-2 btn-accent py-4 text-base rounded-[14px] disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {status === 'sending' ? (
@@ -165,6 +167,7 @@ export default function Devis() {
             )}
           </AnimatePresence>
         </Reveal>
+      </div>
       </div>
     </section>
   )

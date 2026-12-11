@@ -18,7 +18,7 @@ function Timeline({ title, items }) {
 
 export default function Journey() {
   return (
-    <section id="parcours" className="bg-white border-y border-[#ECE9F2]">
+    <section id="parcours" data-sheet className="relative bg-white border-y border-[#ECE9F2]">
       <div className="py-20 container-page sm:py-24">
         <SectionHeading eyebrow="// parcours" title="Formation & expérience" className="mb-10" />
         <div className="grid gap-12 md:grid-cols-2">

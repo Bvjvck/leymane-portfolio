@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { profile } from '../data/content'
 
@@ -14,13 +14,36 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [active, setActive] = useState('')
   const close = () => setOpen(false)
+
+  // Se cache quand on descend, réapparaît quand on remonte.
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const prev = scrollY.getPrevious() ?? 0
+    setHidden(y > 300 && y > prev && !open)
+  })
+
+  // Souligne la section visible.
+  useEffect(() => {
+    const ids = links.map((l) => l.href.slice(1))
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) obs.observe(el)
+    })
+    return () => obs.disconnect()
+  }, [])
 
   return (
     <motion.header
       initial={{ y: -30, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+      animate={{ y: hidden ? -110 : 0, opacity: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
     >
       <nav
@@ -39,8 +62,15 @@ export default function Navbar() {
         <ul className="items-center justify-center flex-1 hidden gap-6 text-sm lg:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="py-2.5 transition-colors text-muted hover:text-ink">
+              <a
+                href={l.href}
+                aria-current={active === l.href.slice(1) ? 'true' : undefined}
+                className={`relative py-2.5 transition-colors hover:text-ink ${active === l.href.slice(1) ? 'text-ink font-medium' : 'text-muted'}`}
+              >
                 {l.label}
+                {active === l.href.slice(1) && (
+                  <motion.span layoutId="nav-underline" className="absolute left-0 right-0 h-0.5 rounded-full -bottom-0.5 bg-accent" />
+                )}
               </a>
             </li>
           ))}
