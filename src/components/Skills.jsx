@@ -1,41 +1,24 @@
-import { motion } from "framer-motion";
-import { skillGroups } from "../data/projects";
-import { SectionHeading } from "./Projects";
+import { skillGroups } from '../data/content'
+import { Reveal, SectionHeading } from './ui'
 
 export default function Skills() {
   return (
-    <section id="competences" className="max-w-6xl px-6 mx-auto py-28">
-      <SectionHeading
-        eyebrow="// stack"
-        title="Ce que j'utilise au quotidien"
-      />
-
-      <div className="grid gap-6 mt-14 sm:grid-cols-2">
-        {skillGroups.map((group, i) => (
-          <motion.div
-            key={group.label}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="p-6 border rounded-2xl border-white/10 bg-ink2/40"
-          >
-            <h3 className="text-lg font-semibold text-transparent font-display bg-clip-text bg-gradient-signature">
-              {group.label}
-            </h3>
-            <div className="flex flex-wrap gap-2 mt-4">
-              {group.items.map((item) => (
-                <span
-                  key={item}
-                  className="font-mono text-sm px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-mist/80 hover:border-magenta/50 hover:text-white transition-colors"
-                >
-                  {item}
-                </span>
+    <section id="stack" className="py-20 container-page sm:py-24">
+      <SectionHeading eyebrow="// stack" title="Stack technique" className="mb-10" />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map((g, i) => (
+          <Reveal key={g.label} delay={(i % 3) * 0.06} className="p-6 bg-white border rounded-[20px] border-line">
+            <h3 className="mb-3 text-[17px] font-semibold">{g.label}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {g.items.map((it) => (
+                <li key={it} className="px-3 py-1.5 text-sm rounded-full bg-accent-pale text-ink">
+                  {it}
+                </li>
               ))}
-            </div>
-          </motion.div>
+            </ul>
+          </Reveal>
         ))}
       </div>
     </section>
-  );
+  )
 }

@@ -1,60 +1,39 @@
-import { motion } from 'framer-motion'
-import { Mail, Github, Linkedin, Instagram } from 'lucide-react'
-import { SectionHeading } from './Projects'
+import { profile, socials } from '../data/content'
+import { Reveal } from './ui'
 
 export default function Contact() {
+  const links = socials.filter((s) => s.href)
   return (
-    <section id="contact" className="max-w-4xl px-6 mx-auto py-28">
-      <SectionHeading eyebrow="// contact" title="Construisons quelque chose ensemble" />
-
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.55 }}
-        className="p-8 mt-12 card-border rounded-2xl bg-ink2/60 sm:p-10"
-      >
-        <p className="max-w-xl text-mist/70">
-          Une idée de projet, une envie de refonte, ou juste une question technique ? Écrivez-moi, je réponds
-          rapidement.
+    <section id="contact" className="px-3 pb-6 sm:px-6">
+      <Reveal className="flex flex-col items-center gap-5 px-6 py-16 mx-auto text-center text-white max-w-page sm:px-12 sm:py-[72px] bg-ink rounded-[32px]">
+        <p className="font-mono text-[13px] text-lilac">// contact</p>
+        <h2 className="font-display font-bold leading-none text-[clamp(40px,6vw,68px)]">Travaillons ensemble</h2>
+        <p className="max-w-xl text-[17px] leading-relaxed text-haze">
+          Une idée, une refonte ou une question technique ? Écrivez-moi, je réponds rapidement.
         </p>
-
-        <div className="flex flex-col gap-4 mt-8 sm:flex-row">
-          <a
-            href="mailto:Souleymvneseck@outlook.com"
-            className="flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-signature text-ink font-semibold text-sm hover:scale-[1.03] transition-transform"
-          >
-            <Mail size={16} /> Souleymvneseck@outlook.com
-          </a>
-          <a
-            href="https://github.com/Bvjvck"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium transition-colors border rounded-full border-white/15 hover:bg-white/5"
-          >
-            <Github size={16} /> GitHub
-          </a>
-          <a
-            href="https://linkedin.com/in/ton-profil"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium transition-colors border rounded-full border-white/15 hover:bg-white/5"
-          >
-            <Linkedin size={16} /> LinkedIn
-          </a>
-          <a
-            href="https://instagram.com/ley_mvne"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium transition-colors border rounded-full border-white/15 hover:bg-white/5"
-          >
-            <Instagram size={16} /> Instagram
-          </a>
+        <a
+          href={`mailto:${profile.email}`}
+          className="py-1.5 font-display text-[clamp(20px,3vw,30px)] text-white underline underline-offset-[6px] decoration-accent-soft hover:decoration-white break-all"
+        >
+          {profile.email}
+        </a>
+        <div className="flex flex-wrap justify-center gap-3 mt-2">
+          {links.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3 text-[15px] border rounded-xl border-[#3A3452] hover:bg-white/10 transition-colors"
+            >
+              {s.label}
+            </a>
+          ))}
         </div>
-      </motion.div>
-
-      <p className="mt-16 font-mono text-xs text-center text-mist/30">
-        conçu & développé par Leymane — {new Date().getFullYear()}
+      </Reveal>
+      <p className="flex flex-wrap justify-between gap-2 px-2 pt-6 pb-1 mx-auto font-mono text-xs max-w-page text-subtle">
+        <span>conçu &amp; développé par {profile.nickname}</span>
+        <span>Dakar · Abidjan — {new Date().getFullYear()}</span>
       </p>
     </section>
   )

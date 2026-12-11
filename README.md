@@ -1,40 +1,20 @@
-# Portfolio — Leymane
+# leymane.me — Portfolio de Souleymane SECK
 
-Portfolio one-page en **React + Vite + Tailwind CSS + Framer Motion**, direction "terminal créatif" (dégradés violet/magenta/ambre + éléments de code).
+React 18 · Vite 5 · Tailwind CSS 3 · Framer Motion · EmailJS
+(Garder Vite 5 et Tailwind 3 : ne pas monter de version majeure.)
 
-## Démarrer en local
-
-```bash
+## Lancer
 npm install
-npm run dev
-```
+npm run dev      # développement
+npm run build    # build de production (dist/)
 
+## Modifier le contenu
+Tout le texte est dans `src/data/content.js` :
+- les valeurs entre [CROCHETS] sont à compléter (dates, poste, école, langues, tarifs du chat ESTM) ;
+- photo, CV, captures : dépose les fichiers dans `public/` puis renseigne leur chemin
+  (`profile.photo`, `profile.cvUrl`, `image` de chaque projet, `heroTiles`) ;
+- liens LinkedIn / WhatsApp : `socials` (un lien à null n'est pas affiché).
 
-
-## Build de production
-
-```bash
-npm run build
-npm run preview
-```
-
-## Structure
-
-```
-src/
-  components/
-    Navbar.jsx
-    Hero.jsx       ← élément signature : carte "terminal" flottante + fond en dégradé animé
-    Projects.jsx
-    Skills.jsx
-    Devis.jsx      ← formulaire de demande de devis (type de projet, budget, délai)
-    Contact.jsx
-  data/
-    projects.js    ← contenu (projets + compétences), à modifier facilement
-  App.jsx
-  index.css
-```
-
-
-
-
+## Sections
+Navbar · Hero (mosaïque) · À propos (+ « En ce moment ») · Services · Projets (assistant ESTM en vedette)
+· Méthode · Stack · Parcours · Devis (EmailJS) · Contact
